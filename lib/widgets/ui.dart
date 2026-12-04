@@ -6,6 +6,12 @@ import 'package:material_ui/material_ui.dart';
 import '../models/models.dart';
 import '../theme.dart';
 
+// Komponen reusable terpisah — diekspor agar `widgets/ui.dart` tetap
+// menjadi satu pintu impor untuk semua widget.
+export 'common.dart' show CircleIconButton, ListSectionHeader, TappableCard, InfoTile, StatTile;
+export 'empty_state.dart' show EmptyState;
+export 'feedback.dart' show FilterChipOption, StatusListTile, LoadingOverlay, AppNotice, NoticeType;
+
 // ---------------------------------------------------------------------------
 // Header
 // ---------------------------------------------------------------------------
