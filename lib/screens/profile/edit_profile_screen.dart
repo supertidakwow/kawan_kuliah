@@ -4,7 +4,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../providers/auth_provider.dart';
 import '../../theme.dart';
-import '../../widgets/ui.dart';
+import '../../widgets/avatars/avatar_circle.dart';
+import '../../widgets/buttons/primary_button.dart';
+import '../../widgets/inputs/app_field.dart';
+import '../../widgets/navigation/plain_header.dart';
 
 class EditProfileScreen extends ConsumerStatefulWidget {
   const EditProfileScreen({super.key});

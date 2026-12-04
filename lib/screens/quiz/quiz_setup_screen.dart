@@ -6,7 +6,8 @@ import '../../providers/content_provider.dart';
 import '../../providers/courses_provider.dart';
 import '../../providers/quiz_provider.dart';
 import '../../theme.dart';
-import '../../widgets/ui.dart';
+import '../../widgets/buttons/primary_button.dart';
+import '../../widgets/navigation/blue_header.dart';
 
 class QuizSetupScreen extends ConsumerStatefulWidget {
   const QuizSetupScreen({super.key, required this.courseId});

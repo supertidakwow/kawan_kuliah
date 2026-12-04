@@ -4,7 +4,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../providers/auth_provider.dart';
 import '../../theme.dart';
-import '../../widgets/ui.dart';
+import '../../widgets/buttons/link_text.dart';
+import '../../widgets/buttons/primary_button.dart';
+import '../../widgets/inputs/app_field.dart';
 import 'auth_page.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {

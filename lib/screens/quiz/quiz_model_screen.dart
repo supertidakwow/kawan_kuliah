@@ -5,7 +5,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../providers/content_provider.dart';
 import '../../providers/quiz_provider.dart';
 import '../../theme.dart';
-import '../../widgets/ui.dart';
+import '../../widgets/labels/info_label.dart';
+import '../../widgets/navigation/blue_header.dart';
 
 class QuizModelScreen extends ConsumerWidget {
   const QuizModelScreen({super.key, required this.courseId});

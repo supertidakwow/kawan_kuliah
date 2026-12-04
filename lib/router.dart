@@ -1,4 +1,5 @@
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart' show Icons;
 
 import 'screens/auth/auth_screens.dart';
 import 'screens/ai/ai_chat_screen.dart';
@@ -7,7 +8,7 @@ import 'screens/courses/courses_screen.dart';
 import 'screens/courses/document_preview_screen.dart';
 import 'screens/courses/summary_screen.dart';
 import 'screens/forum/add_thread_screen.dart';
-import 'screens/forum/forum_screen.dart';
+import 'screens/coming_soon_screen.dart';
 import 'screens/forum/thread_screen.dart';
 import 'screens/home/dashboard_screen.dart';
 import 'screens/home/home_shell.dart';
@@ -55,7 +56,11 @@ final router = GoRouter(
       branches: <StatefulShellBranch>[
         StatefulShellBranch(routes: [GoRoute(path: '/home', builder: (_, _) => const DashboardScreen())]),
         StatefulShellBranch(routes: [GoRoute(path: '/courses', builder: (_, _) => const CoursesScreen())]),
-        StatefulShellBranch(routes: [GoRoute(path: '/forum', builder: (_, _) => const ForumScreen())]),
+        StatefulShellBranch(routes: [GoRoute(path: '/forum', builder: (_, _) => const ComingSoonScreen(
+          feature: 'Forum',
+          description: 'Diskusi bersama teman kuliah akan tersedia di sini.',
+          icon: Icons.chat_bubble_outline,
+        ))]),
         StatefulShellBranch(routes: [GoRoute(path: '/profile', builder: (_, _) => const ProfileScreen())]),
       ],
     ),

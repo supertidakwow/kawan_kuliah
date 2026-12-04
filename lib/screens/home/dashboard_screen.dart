@@ -7,7 +7,15 @@ import '../../providers/auth_provider.dart';
 import '../../providers/content_provider.dart';
 import '../../providers/courses_provider.dart';
 import '../../theme.dart';
-import '../../widgets/ui.dart';
+import '../../widgets/avatars/avatar_circle.dart';
+import '../../widgets/buttons/outline_button.dart';
+import '../../widgets/cards/card_box.dart';
+import '../../widgets/cards/surface_card.dart';
+import '../../widgets/charts/simple_bar_chart.dart';
+import '../../widgets/labels/info_label.dart';
+import '../../widgets/labels/pill_tag.dart';
+import '../../widgets/labels/section_title.dart';
+import '../../widgets/navigation/tab_pill.dart';
 
 class DashboardScreen extends ConsumerStatefulWidget {
   const DashboardScreen({super.key});
@@ -191,56 +199,60 @@ class _JadwalTab extends ConsumerWidget {
         ),
         const SizedBox(height: 26),
         const SectionTitle('Timeline Perkuliahan'),
-        const SizedBox(height: 16),
-        Text('Jadwal semester', style: TextStyle(fontSize: 12, color: p.textMuted)),
-        const SizedBox(height: 10),
-        const _TimelineItem(title: 'Minggu ke-8', subtitle: 'UTS PWEB', isLast: false),
-        const _TimelineItem(title: 'Minggu ke-12', subtitle: 'Kuis PWEB', isLast: false),
-        const _TimelineItem(title: 'Minggu ke-16', subtitle: 'UAS PWEB', isLast: true),
+        const SizedBox(height: 14),
+        SurfaceCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Icon(Icons.calendar_month_outlined, color: p.primaryStrong, size: 20),
+                  const SizedBox(width: 8),
+                  Expanded(child: Text('Pemrograman Web', style: context.txt.titleMedium)),
+                ],
+              ),
+              const SizedBox(height: 16),
+              const _TimelineItem(week: 8, title: 'Ujian Tengah Semester'),
+              Divider(height: 24, color: p.border),
+              const _TimelineItem(week: 12, title: 'Kuis'),
+              Divider(height: 24, color: p.border),
+              const _TimelineItem(week: 16, title: 'Ujian Akhir Semester'),
+            ],
+          ),
+        ),
       ],
     );
   }
 }
 
 class _TimelineItem extends StatelessWidget {
-  const _TimelineItem({required this.title, required this.subtitle, required this.isLast});
+  const _TimelineItem({required this.week, required this.title});
 
+  final int week;
   final String title;
-  final String subtitle;
-  final bool isLast;
 
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
-    return IntrinsicHeight(
+    return MergeSemantics(
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Column(
-            children: [
-              const SizedBox(height: 4),
-              Container(
-                width: 12,
-                height: 12,
-                decoration: BoxDecoration(color: p.primary, shape: BoxShape.circle),
-              ),
-              if (!isLast) Expanded(child: Container(width: 2, color: p.cardBg)),
-            ],
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.only(bottom: 18),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(title, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: p.textPrimary)),
-                  const SizedBox(height: 2),
-                  Text(subtitle, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: p.textPrimary)),
-                ],
-              ),
+          Container(
+            constraints: const BoxConstraints(minWidth: 62),
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+            decoration: BoxDecoration(
+              color: p.cardBg,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Column(
+              children: [
+                Text('Minggu', style: TextStyle(fontSize: 11, color: p.textBody)),
+                Text('$week', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: p.textPrimary)),
+              ],
             ),
           ),
+          const SizedBox(width: 16),
+          Expanded(child: Text(title, style: context.txt.titleSmall)),
         ],
       ),
     );

@@ -5,7 +5,11 @@ import 'package:material_ui/material_ui.dart';
 import '../../data/mock_data.dart';
 import '../../providers/quiz_provider.dart';
 import '../../theme.dart';
-import '../../widgets/ui.dart';
+import '../../widgets/buttons/outline_button.dart';
+import '../../widgets/buttons/primary_button.dart';
+import '../../widgets/cards/card_box.dart';
+import '../../widgets/charts/score_ring.dart';
+import '../../widgets/navigation/blue_header.dart';
 
 class QuizResultScreen extends ConsumerWidget {
   const QuizResultScreen({super.key, required this.courseId});

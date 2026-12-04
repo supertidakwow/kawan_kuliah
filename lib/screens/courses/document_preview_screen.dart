@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../theme.dart';
-import '../../widgets/ui.dart';
+import '../../widgets/navigation/blue_header.dart';
 
 class DocumentPreviewScreen extends StatelessWidget {
   const DocumentPreviewScreen({super.key, this.title = 'Laravel Installation'});

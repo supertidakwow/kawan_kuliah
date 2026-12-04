@@ -5,7 +5,8 @@ import '../../data/mock_data.dart';
 import '../../providers/content_provider.dart';
 import '../../providers/courses_provider.dart';
 import '../../theme.dart';
-import '../../widgets/ui.dart';
+import '../../widgets/buttons/primary_button.dart';
+import '../../widgets/navigation/blue_header.dart';
 
 class SummaryScreen extends ConsumerStatefulWidget {
   const SummaryScreen({super.key, required this.courseId});

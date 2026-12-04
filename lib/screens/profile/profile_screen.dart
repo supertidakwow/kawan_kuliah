@@ -5,7 +5,13 @@ import 'package:material_ui/material_ui.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/settings_provider.dart';
 import '../../theme.dart';
-import '../../widgets/ui.dart';
+import '../../widgets/avatars/avatar_circle.dart';
+import '../../widgets/buttons/link_text.dart';
+import '../../widgets/buttons/outline_button.dart';
+import '../../widgets/buttons/primary_button.dart';
+import '../../widgets/dialogs/app_dialogs.dart';
+import '../../widgets/inputs/app_switch.dart';
+import '../../widgets/navigation/plain_header.dart';
 
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});

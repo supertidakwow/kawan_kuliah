@@ -3,7 +3,9 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../theme.dart';
-import '../../widgets/ui.dart';
+import '../../widgets/buttons/primary_button.dart';
+import '../../widgets/inputs/app_field.dart';
+import '../../widgets/navigation/plain_header.dart';
 
 class ChangePasswordScreen extends ConsumerStatefulWidget {
   const ChangePasswordScreen({super.key});

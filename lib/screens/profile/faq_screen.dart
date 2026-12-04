@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../providers/content_provider.dart';
 import '../../theme.dart';
-import '../../widgets/ui.dart';
+import '../../widgets/navigation/plain_header.dart';
 
 class FaqScreen extends ConsumerWidget {
   const FaqScreen({super.key});

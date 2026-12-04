@@ -4,7 +4,11 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../providers/forum_provider.dart';
 import '../../theme.dart';
-import '../../widgets/ui.dart';
+import '../../widgets/avatars/initials_avatar.dart';
+import '../../widgets/buttons/primary_button.dart';
+import '../../widgets/cards/card_box.dart';
+import '../../widgets/labels/pill_tag.dart';
+import '../../widgets/navigation/blue_header.dart';
 
 class ForumScreen extends ConsumerWidget {
   const ForumScreen({super.key});

@@ -4,7 +4,9 @@ import 'package:material_ui/material_ui.dart';
 import '../../models/models.dart';
 import '../../providers/forum_provider.dart';
 import '../../theme.dart';
-import '../../widgets/ui.dart';
+import '../../widgets/avatars/initials_avatar.dart';
+import '../../widgets/labels/pill_tag.dart';
+import '../../widgets/navigation/blue_header.dart';
 
 class ThreadScreen extends ConsumerStatefulWidget {
   const ThreadScreen({super.key, required this.threadId});

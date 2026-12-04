@@ -5,7 +5,10 @@ import 'package:material_ui/material_ui.dart';
 import '../../providers/courses_provider.dart';
 import '../../providers/forum_provider.dart';
 import '../../theme.dart';
-import '../../widgets/ui.dart';
+import '../../widgets/buttons/primary_button.dart';
+import '../../widgets/dialogs/app_dialogs.dart';
+import '../../widgets/inputs/app_field.dart';
+import '../../widgets/navigation/blue_header.dart';
 
 class AddThreadScreen extends ConsumerStatefulWidget {
   const AddThreadScreen({super.key});

@@ -5,7 +5,7 @@ import '../../models/models.dart';
 import '../../providers/chat_provider.dart';
 import '../../providers/courses_provider.dart';
 import '../../theme.dart';
-import '../../widgets/ui.dart';
+import '../../widgets/navigation/plain_header.dart';
 
 class AiChatScreen extends ConsumerStatefulWidget {
   const AiChatScreen({super.key, required this.courseId});

@@ -5,7 +5,12 @@ import 'package:material_ui/material_ui.dart';
 import '../../data/mock_data.dart';
 import '../../providers/quiz_provider.dart';
 import '../../theme.dart';
-import '../../widgets/ui.dart';
+import '../../widgets/buttons/outline_button.dart';
+import '../../widgets/buttons/primary_button.dart';
+import '../../widgets/cards/card_box.dart';
+import '../../widgets/labels/pill_tag.dart';
+import '../../widgets/navigation/blue_header.dart';
+import '../../widgets/progress/step_progress.dart';
 
 class QuizPlayScreen extends ConsumerStatefulWidget {
   const QuizPlayScreen({super.key, required this.courseId, required this.mode});

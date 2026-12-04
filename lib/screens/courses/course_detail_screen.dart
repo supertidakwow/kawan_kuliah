@@ -5,7 +5,12 @@ import 'package:material_ui/material_ui.dart';
 import '../../models/models.dart';
 import '../../providers/courses_provider.dart';
 import '../../theme.dart';
-import '../../widgets/ui.dart';
+import '../../widgets/buttons/primary_button.dart';
+import '../../widgets/cards/card_box.dart';
+import '../../widgets/dialogs/app_dialogs.dart';
+import '../../widgets/inputs/app_field.dart';
+import '../../widgets/labels/info_label.dart';
+import '../../widgets/navigation/blue_header.dart';
 
 class CourseDetailScreen extends ConsumerStatefulWidget {
   const CourseDetailScreen({super.key, required this.courseId});

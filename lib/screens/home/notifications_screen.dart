@@ -3,7 +3,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../providers/content_provider.dart';
 import '../../theme.dart';
-import '../../widgets/ui.dart';
+import '../../widgets/cards/card_box.dart';
+import '../../widgets/navigation/blue_header.dart';
 
 class NotificationsScreen extends ConsumerWidget {
   const NotificationsScreen({super.key});
