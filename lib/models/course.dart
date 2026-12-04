@@ -1,10 +1,11 @@
 enum DocType { pdf, word }
 
 class CourseDocument {
-  const CourseDocument({required this.name, required this.type});
+  const CourseDocument({required this.name, required this.type, this.localPath});
 
   final String name;
   final DocType type;
+  final String? localPath;
 }
 
 class Course {

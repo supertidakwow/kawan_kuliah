@@ -5,10 +5,13 @@ import 'package:material_ui/material_ui.dart';
 import '../../models/models.dart';
 import '../../providers/courses_provider.dart';
 import '../../theme.dart';
-import '../../widgets/buttons/primary_button.dart';
+
+import 'package:open_filex/open_filex.dart';
+
 import '../../widgets/cards/card_box.dart';
 import '../../widgets/dialogs/app_dialogs.dart';
-import '../../widgets/inputs/app_field.dart';
+import 'course_study_menu.dart';
+import 'document_upload_card.dart';
 import '../../widgets/labels/info_label.dart';
 import '../../widgets/navigation/blue_header.dart';
 
@@ -32,80 +35,42 @@ class _CourseDetailScreenState extends ConsumerState<CourseDetailScreen> {
     });
   }
 
-  Future<void> _addDocument(Course course) async {
-    final controller = TextEditingController();
-    String? error;
-    final added = await showAppDialog<bool>(
-      context,
-      StatefulBuilder(
-        builder: (context, setDialogState) => Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              'Tambah Dokumen',
-              textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600, color: context.palette.textPrimary),
-            ),
-            const SizedBox(height: 16),
-            AppField(
-              label: 'Nama Dokumen',
-              controller: controller,
-              error: error,
-              suffix: const Icon(Icons.add_rounded, size: 18),
-            ),
-            const SizedBox(height: 20),
-            Row(
-              children: [
-                Expanded(
-                  child: PrimaryButton(
-                    label: 'Batal',
-                    color: context.palette.danger,
-                    onPressed: () => Navigator.pop(context, false),
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: PrimaryButton(
-                    label: 'Tambah',
-                    onPressed: () {
-                      if (controller.text.trim().isEmpty) {
-                        setDialogState(() => error = 'Nama Dokumen Wajib Diisi');
-                        return;
-                      }
-                      Navigator.pop(context, true);
-                    },
-                  ),
-                ),
-              ],
-            ),
-          ],
+  Future<void> _openDocument(Course course, CourseDocument document) async {
+    final path = document.localPath;
+    if (path == null) {
+      context.push('/courses/${course.id}/document', extra: document.name);
+      return;
+    }
+    try {
+      final result = await OpenFilex.open(path);
+      if (result.type == ResultType.done) return;
+    } on Exception {
+      // A document viewer may be unavailable on the device.
+    }
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text(
+          'Dokumen tidak dapat dibuka. Periksa berkas dan aplikasi pembacanya.',
         ),
       ),
     );
-
-    if (added == true && mounted) {
-      final name = controller.text.trim();
-      final lower = name.toLowerCase();
-      final type = lower.endsWith('.docx') || lower.endsWith('.doc') ? DocType.word : DocType.pdf;
-      ref.read(coursesProvider.notifier).addDocument(course.id, CourseDocument(name: name, type: type));
-      if (!mounted) return;
-      await showSuccessDialog(context, title: 'Dokumen Berhasil\nDitambahkan');
-    }
   }
 
   Future<void> _deleteSelected(Course course) async {
     if (_selected.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Pilih dokumen yang ingin dihapus terlebih dahulu.')),
+        const SnackBar(
+          content: Text('Pilih dokumen yang ingin dihapus terlebih dahulu.'),
+        ),
       );
       return;
     }
-    final first = _selected.first.name;
+
     final confirmed = await showConfirmDialog(
       context,
       title: 'Hapus Dokumen',
-      body: AppField(label: 'Nama Dokumen', hint: first, readOnly: true),
+      body: Text('Hapus ${_selected.length} dokumen dari mata kuliah ini?'),
     );
     if (confirmed != true || !mounted) return;
 
@@ -130,7 +95,12 @@ class _CourseDetailScreenState extends ConsumerState<CourseDetailScreen> {
           children: [
             const BlueHeader(title: 'Detail Mata Kuliah'),
             Expanded(
-              child: Center(child: Text('Mata kuliah tidak ditemukan.', style: TextStyle(color: p.textMuted))),
+              child: Center(
+                child: Text(
+                  'Mata kuliah tidak ditemukan.',
+                  style: TextStyle(color: p.textMuted),
+                ),
+              ),
             ),
           ],
         ),
@@ -155,19 +125,40 @@ class _CourseDetailScreenState extends ConsumerState<CourseDetailScreen> {
                           Expanded(
                             child: Text(
                               course.name,
-                              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: p.textPrimary),
+                              style: TextStyle(
+                                fontSize: 22,
+                                fontWeight: FontWeight.w700,
+                                color: p.textPrimary,
+                              ),
                             ),
                           ),
                           Text(
                             '${course.sks} SKS',
-                            style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: p.textPrimary),
+                            style: TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w600,
+                              color: p.textPrimary,
+                            ),
                           ),
                         ],
                       ),
                       const SizedBox(height: 8),
-                      const InfoLabel('RINGKASAN', size: 11),
+                      Text(
+                        course.schedule,
+                        style: TextStyle(
+                          color: p.primaryStrong,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
                       const SizedBox(height: 2),
-                      Text(course.summary, style: TextStyle(fontSize: 13, color: p.textBody, height: 1.45)),
+                      Text(
+                        course.summary,
+                        style: TextStyle(
+                          fontSize: 13,
+                          color: p.textBody,
+                          height: 1.45,
+                        ),
+                      ),
                       const SizedBox(height: 10),
                       Row(
                         children: [
@@ -176,7 +167,13 @@ class _CourseDetailScreenState extends ConsumerState<CourseDetailScreen> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 const InfoLabel('Dosen', size: 11),
-                                Text(course.lecturer, style: TextStyle(fontSize: 12, color: p.textBody)),
+                                Text(
+                                  course.lecturer,
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    color: p.textBody,
+                                  ),
+                                ),
                               ],
                             ),
                           ),
@@ -185,7 +182,13 @@ class _CourseDetailScreenState extends ConsumerState<CourseDetailScreen> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 const InfoLabel('Kelas', size: 11),
-                                Text(course.classRoom, style: TextStyle(fontSize: 12, color: p.textBody)),
+                                Text(
+                                  course.classRoom,
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    color: p.textBody,
+                                  ),
+                                ),
                               ],
                             ),
                           ),
@@ -195,13 +198,44 @@ class _CourseDetailScreenState extends ConsumerState<CourseDetailScreen> {
                   ),
                 ),
                 const SizedBox(height: 18),
-                Text(
-                  'Dokumen Yang Telah Di Upload',
-                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: p.textPrimary),
+                CourseStudyMenu(courseId: course.id),
+                const SizedBox(height: 16),
+                if (!_selecting)
+                  DocumentUploadCard(
+                    key: ValueKey(course.id),
+                    onPicked: (document) {
+                      ref
+                          .read(coursesProvider.notifier)
+                          .addDocument(course.id, document);
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text('${document.name} ditambahkan.'),
+                        ),
+                      );
+                    },
+                  ),
+                const SizedBox(height: 18),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        'Dokumen kuliah (${course.documents.length})',
+                        style: context.txt.titleMedium,
+                      ),
+                    ),
+                    if (course.documents.isNotEmpty)
+                      TextButton(
+                        onPressed: _toggleSelecting,
+                        child: Text(_selecting ? 'Batal' : 'Kelola'),
+                      ),
+                  ],
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 8),
                 if (course.documents.isEmpty)
-                  Text('Belum ada dokumen yang diunggah.', style: TextStyle(fontSize: 12, color: p.textMuted)),
+                  Text(
+                    'Belum ada dokumen yang diunggah.',
+                    style: TextStyle(fontSize: 12, color: p.textMuted),
+                  ),
                 for (final document in course.documents)
                   _DocumentRow(
                     document: document,
@@ -210,60 +244,24 @@ class _CourseDetailScreenState extends ConsumerState<CourseDetailScreen> {
                     onTap: () {
                       if (_selecting) {
                         setState(() {
-                          if (!_selected.remove(document)) _selected.add(document);
+                          if (!_selected.remove(document)) {
+                              _selected.add(document);
+                            }
                         });
                       } else {
-                        context.push('/courses/${course.id}/document', extra: document.name);
+                        _openDocument(course, document);
                       }
                     },
                   ),
-                const SizedBox(height: 14),
-                Row(
-                  children: [
-                    Expanded(
-                      child: PrimaryButton(
-                        label: _selecting ? 'Batal' : 'Hapus',
-                        color: p.danger,
-                        onPressed: _toggleSelecting,
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: PrimaryButton(
-                        label: _selecting ? 'Hapus' : 'Upload',
-                        onPressed: _selecting ? () => _deleteSelected(course) : () => _addDocument(course),
-                      ),
-                    ),
-                  ],
-                ),
+                if (_selecting)
+                  TextButton.icon(
+                    onPressed: _selected.isEmpty
+                        ? null
+                        : () => _deleteSelected(course),
+                    icon: const Icon(Icons.delete_outline),
+                    label: Text('Hapus dokumen (${_selected.length})'),
+                  ),
                 const SizedBox(height: 18),
-                Row(
-                  children: [
-                    Expanded(
-                      child: _ActionTile(
-                        icon: Icons.menu_book_outlined,
-                        label: 'Ringkasan',
-                        onTap: () => context.push('/courses/${course.id}/summary'),
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: _ActionTile(
-                        icon: Icons.edit_note_outlined,
-                        label: 'Latihan Soal',
-                        onTap: () => context.push('/courses/${course.id}/quiz'),
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: _ActionTile(
-                        icon: Icons.auto_awesome_outlined,
-                        label: 'Tanya AI',
-                        onTap: () => context.push('/courses/${course.id}/chat'),
-                      ),
-                    ),
-                  ],
-                ),
               ],
             ),
           ),
@@ -290,68 +288,24 @@ class _DocumentRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = context.palette;
 
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        margin: const EdgeInsets.only(bottom: 8),
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
-        decoration: BoxDecoration(color: p.cardBg, borderRadius: BorderRadius.circular(8)),
-        child: Row(
-          children: [
-            Expanded(
-              child: Text(document.name, style: TextStyle(fontSize: 13, color: p.textPrimary)),
-            ),
-            if (selecting)
-              Container(
-                width: 20,
-                height: 20,
-                decoration: BoxDecoration(
-                  color: selected ? p.primary : p.surface,
-                  borderRadius: BorderRadius.circular(4),
-                  border: Border.all(color: selected ? p.primary : p.textMuted),
-                ),
-                child: selected ? const Icon(Icons.check, size: 15, color: Colors.white) : null,
-              )
-            else
-              Image.asset(
-                document.type == DocType.pdf ? 'assets/images/doc_pdf.png' : 'assets/images/doc_word.png',
-                width: 22,
-                height: 22,
-              ),
-          ],
-        ),
+    return ListTile(
+      contentPadding: const EdgeInsets.symmetric(horizontal: 4),
+      leading: Image.asset(
+        document.type == DocType.pdf
+            ? 'assets/images/doc_pdf.png'
+            : 'assets/images/doc_word.png',
+        width: 28,
+        height: 28,
       ),
-    );
-  }
-}
-
-class _ActionTile extends StatelessWidget {
-  const _ActionTile({required this.icon, required this.label, required this.onTap});
-
-  final IconData icon;
-  final String label;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final p = context.palette;
-
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 12),
-        decoration: BoxDecoration(color: p.primary, borderRadius: BorderRadius.circular(10)),
-        child: Column(
-          children: [
-            Icon(icon, size: 24, color: Colors.white),
-            const SizedBox(height: 6),
-            Text(
-              label,
-              style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w500, color: Colors.white),
-            ),
-          ],
-        ),
+      title: Text(document.name),
+      selected: selecting && selected,
+      selectedColor: p.primaryStrong,
+      trailing: Icon(
+        selecting
+            ? (selected ? Icons.check_box : Icons.check_box_outline_blank)
+            : Icons.chevron_right,
       ),
+      onTap: onTap,
     );
   }
 }
