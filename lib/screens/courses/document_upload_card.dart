@@ -19,6 +19,37 @@ class _DocumentUploadCardState extends State<DocumentUploadCard> {
   bool _picking = false;
   String? _error;
 
+  Future<void> _showUploadSheet() async {
+    final shouldPick = await showModalBottomSheet<bool>(
+      context: context,
+      isScrollControlled: true,
+      builder: (sheetContext) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text('Unggah dokumen', style: sheetContext.txt.titleLarge),
+              const SizedBox(height: 8),
+              Text(
+                'Pilih berkas PDF atau Word dari perangkat Anda.',
+                style: TextStyle(color: sheetContext.palette.textBody),
+              ),
+              const SizedBox(height: 24),
+              PrimaryButton(
+                label: 'Buka berkas',
+                icon: Icons.folder_open_outlined,
+                onPressed: () => Navigator.pop(sheetContext, true),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (shouldPick == true && mounted) await _pickDocument();
+  }
+
   Future<void> _pickDocument() async {
     if (_picking) return;
     setState(() {
@@ -86,7 +117,7 @@ class _DocumentUploadCardState extends State<DocumentUploadCard> {
           const SizedBox(height: 16),
           PrimaryButton(
             label: _picking ? 'Memilih berkas…' : 'Pilih berkas',
-            onPressed: _picking ? null : _pickDocument,
+            onPressed: _picking ? null : _showUploadSheet,
           ),
           if (_error != null)
             Padding(

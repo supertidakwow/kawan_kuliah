@@ -15,6 +15,7 @@ final class _WordDocument extends PlatformFile {
 
 class _Picker extends FilePickerPlatform {
   bool canceled = true;
+  int calls = 0;
 
   @override
   Future<PlatformFile?> pickFile({
@@ -30,6 +31,7 @@ class _Picker extends FilePickerPlatform {
     LinuxOptions linuxOptions = const LinuxOptions(),
     WebOptions webOptions = const WebOptions(),
   }) async {
+    calls++;
     expect(type, FileType.custom);
     expect(allowedExtensions, ['pdf', 'doc', 'docx']);
     return canceled ? null : _WordDocument();
@@ -75,10 +77,17 @@ void main() {
     await tester.ensureVisible(button);
     await tester.tap(button);
     await tester.pumpAndSettle();
+    expect(find.text('Buka berkas'), findsOneWidget);
+    expect(picker.calls, 0);
+    await tester.tap(find.text('Buka berkas'));
+    await tester.pumpAndSettle();
     expect(find.text('Materi.docx'), findsNothing);
+    expect(picker.calls, 1);
 
     picker.canceled = false;
     await tester.tap(button);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Buka berkas'));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('Materi.docx'), 140);
     expect(find.text('Materi.docx'), findsOneWidget);
