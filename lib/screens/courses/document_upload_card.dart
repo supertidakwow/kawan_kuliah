@@ -77,6 +77,12 @@ class _DocumentUploadCardState extends State<DocumentUploadCard> {
           localPath: file.path,
         ),
       );
+    } on UnimplementedError {
+      if (mounted) {
+        setState(
+          () => _error = 'Pemilih berkas belum tersedia. Jalankan ulang aplikasi setelah membangun ulang proyek.',
+        );
+      }
     } on Exception {
       if (mounted) {
         setState(() => _error = 'Berkas gagal dibaca. Silakan pilih kembali.');

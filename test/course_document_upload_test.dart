@@ -15,6 +15,7 @@ final class _WordDocument extends PlatformFile {
 
 class _Picker extends FilePickerPlatform {
   bool canceled = true;
+  bool unavailable = false;
   int calls = 0;
 
   @override
@@ -32,6 +33,9 @@ class _Picker extends FilePickerPlatform {
     WebOptions webOptions = const WebOptions(),
   }) async {
     calls++;
+    if (unavailable) {
+      throw UnimplementedError('pickFile() has not been implemented.');
+    }
     expect(type, FileType.custom);
     expect(allowedExtensions, ['pdf', 'doc', 'docx']);
     return canceled ? null : _WordDocument();
@@ -39,6 +43,32 @@ class _Picker extends FilePickerPlatform {
 }
 
 void main() {
+  testWidgets('Missing native picker shows an error and allows retry', (
+    tester,
+  ) async {
+    final previous = FilePickerPlatform.instance;
+    final picker = _Picker()..unavailable = true;
+    FilePickerPlatform.instance = picker;
+    addTearDown(() => FilePickerPlatform.instance = previous);
+
+    await tester.pumpWidget(
+      const ProviderScope(
+        child: MaterialApp(home: CourseDetailScreen(courseId: 'c1')),
+      ),
+    );
+    await tester.ensureVisible(find.text('Pilih berkas'));
+    await tester.tap(find.text('Pilih berkas'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Buka berkas'));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.textContaining('Pemilih berkas belum tersedia'),
+      findsOneWidget,
+    );
+    expect(find.text('Pilih berkas'), findsOneWidget);
+  });
+
   testWidgets('Study tools appear together when the menu is opened', (
     tester,
   ) async {
